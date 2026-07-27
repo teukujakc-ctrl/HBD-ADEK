@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bab 1 · Isi Energi Cinta — Spesial Untukmu</title>
+<link rel="stylesheet" href="style.css">
+<style>
+
+    /* ---------- game stage ---------- */
+    #game-section {
+        min-height: 92vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 20px;
+        position: relative;
+        z-index: 1;
+    }
+
+    .game-title {
+        font-size: clamp(28px, 5vw, 40px);
+        color: var(--cream);
+        margin-bottom: 8px;
+    }
+    .game-title em { color: var(--heart); font-style: normal; }
+
+    .instructions {
+        font-size: 15px;
+        color: var(--rose);
+        margin-bottom: 36px;
+        max-width: 360px;
+    }
+
+    .progress-container {
+        width: 85%;
+        max-width: 380px;
+        background: var(--panel);
+        border-radius: 20px;
+        padding: 5px;
+        margin-bottom: 22px;
+        box-shadow: inset 0 2px 6px rgba(0,0,0,0.4);
+    }
+    .progress-bar {
+        width: 0%;
+        height: 20px;
+        background: linear-gradient(90deg, var(--gold), var(--heart));
+        border-radius: 15px;
+        transition: width 0.15s ease;
+    }
+
+    .counter {
+        font-family: 'DM Mono', monospace;
+        font-size: 14px;
+        letter-spacing: 0.08em;
+        margin-bottom: 26px;
+        color: var(--gold);
+    }
+
+    .heart-btn {
+        background: none;
+        border: none;
+        font-size: 84px;
+        cursor: pointer;
+        outline: none;
+        transition: transform 0.1s ease;
+        user-select: none;
+        filter: drop-shadow(0 10px 25px rgba(255,77,109,0.35));
+    }
+    .heart-btn:active { transform: scale(0.82); }
+
+    .scroll-hint {
+        margin-top: 40px;
+        font-size: 12px;
+        color: var(--rose);
+        opacity: 0.6;
+    }
+
+    /* ---------- letter / long text section ---------- */
+    #letter-section {
+        display: none;
+        position: relative;
+        z-index: 1;
+        padding-top: 20px;
+    }
+
+    .letter-card {
+        background: var(--panel);
+        border-radius: 18px;
+        padding: clamp(24px, 5vw, 56px);
+        box-shadow: var(--shadow);
+        border: 1px solid rgba(216, 168, 107, 0.2);
+    }
+
+    .letter-card h1 {
+        font-size: clamp(26px, 4vw, 36px);
+        text-align: center;
+        margin-bottom: 6px;
+    }
+    .letter-card .subtitle {
+        text-align: center;
+        color: var(--rose);
+        font-size: 14px;
+        margin-bottom: 34px;
+    }
+
+    .letter-body p {
+        margin-bottom: 18px;
+        font-size: 16.5px;
+        color: #ecdfe4;
+    }
+    .letter-body p:first-of-type::first-letter {
+        font-family: 'Playfair Display', serif;
+        font-size: 46px;
+        color: var(--gold);
+        float: left;
+        line-height: 0.8;
+        margin: 6px 8px 0 0;
+    }
+
+    .signature {
+        text-align: right;
+        font-family: 'Playfair Display', serif;
+        font-style: italic;
+        font-size: 20px;
+        color: var(--gold);
+        margin-top: 28px;
+    }
+
+    .continue-row {
+        text-align: center;
+        margin-top: 44px;
+    }
+    .continue-note {
+        font-size: 13px;
+        color: var(--rose);
+        margin-top: 14px;
+        opacity: 0.8;
+    }
+</style>
+</head>
+<body>
+
+<div id="stars"></div>
+
+<nav class="journey-nav" aria-label="Perjalanan kejutan">
+    <div class="node active"><span class="dot"></span><span class="label">Bab 1</span></div>
+    <span class="thread"></span>
+    <a class="node" href="bab2-galeri.html.html"><span class="dot"></span><span class="label">Bab 2</span></a>
+    <span class="thread"></span>
+    <a class="node" href="bab3-bioskop.html.html"><span class="dot"></span><span class="label">Bab 3</span></a>
+</nav>
+
+<!-- BAB 1a — GAME -->
+<section id="game-section">
+    <span class="eyebrow">Bab 1 — Pembuka</span>
+    <h1 class="game-title">Isi <em>Energi Cinta</em>-mu 💖</h1>
+    <p class="instructions">Klik hatinya 50 kali untuk membuka sepucuk surat yang sudah kusiapkan khusus untukmu.</p>
+
+    <div class="progress-container">
+        <div id="progress-bar" class="progress-bar"></div>
+    </div>
+
+    <div id="counter" class="counter">0 / 50 KLIK</div>
+
+    <button id="heart-btn" class="heart-btn" aria-label="Klik hati">❤️</button>
+    <p class="scroll-hint">terus klik, jangan menyerah dulu ✨</p>
+</section>
+
+<!-- BAB 1b — LONG-FORM LETTER (edit teks di bawah sesukamu) -->
+<section id="letter-section" class="wrap">
+    <div class="letter-card">
+        <h1>Untuk Kamu, yang Selalu Kutunggu Kabarnya</h1>
+        <p class="subtitle">sepucuk surat panjang, dibaca pelan-pelan ya</p>
+
+        <div class="letter-body">
+            <p>
+                Selamat ulang tahun, sayang. Hari ini aku ingin berhenti sejenak dari semua hal kecil yang biasa
+                kita bicarakan, dan menuliskan sesuatu yang lebih panjang — sesuatu yang sudah lama ingin kukatakan
+                tapi selalu kusimpan untuk waktu yang tepat. Kurasa hari ini adalah waktunya.
+            </p>
+            <p>
+                Aku masih ingat betul bagaimana rasanya di awal-awal kita saling kenal. Ada rasa canggung yang lucu,
+                ada percakapan yang berlanjut sampai lupa waktu, dan ada perasaan yang tumbuh pelan-pelan tanpa aku
+                sadari sedang jatuh. Sekarang, setiap kali aku menoleh ke belakang, aku selalu bersyukur pernah
+                seberani itu untuk mendekatimu.
+            </p>
+            <p>
+                Kamu itu orang yang membuat hari-hari biasa terasa tidak biasa. Cara kamu tertawa untuk hal-hal
+                kecil, cara kamu peduli tanpa banyak bicara, cara kamu selalu ada meski sedang lelah sekalipun —
+                semua itu yang membuatku semakin yakin bahwa aku ingin terus belajar mencintaimu dengan cara yang
+                lebih baik setiap harinya.
+            </p>
+            <p>
+                Aku tahu perjalanan kita tidak selalu mulus. Ada hari-hari sulit, ada salah paham, ada waktu di mana
+                kita berdua sama-sama lelah. Tapi setiap kali itu terjadi, kita selalu memilih untuk kembali — untuk
+                bicara, untuk saling memaafkan, untuk saling menguatkan. Dan itu yang membuatku percaya bahwa apa
+                yang kita bangun ini nyata, bukan sekadar perasaan sesaat.
+            </p>
+            <p>
+                Di halaman berikutnya, aku sudah menyiapkan kumpulan foto kita — potongan-potongan kecil dari waktu
+                yang sudah kita lewati bersama. Dan setelah itu, ada sesuatu yang ingin kutunjukkan lewat video,
+                supaya kamu bisa merasakan apa yang selama ini ingin kusampaikan tapi sulit dituliskan dengan kata-kata.
+            </p>
+            <p>
+                Terima kasih sudah menjadi bagian dari ceritaku. Terima kasih sudah bertahan, sudah percaya, dan
+                sudah memilih untuk tetap tinggal. Selamat ulang tahun, sayang — semoga tahun ini membawa lebih
+                banyak alasan untuk kita tersenyum bersama.
+            </p>
+        </div>
+
+        <p class="signature">— dengan sayang, selalu</p>
+
+        <div class="continue-row">
+            <a class="btn" href="bab2-galeri.html">Lanjut ke Galeri Kenangan →</a>
+            <p class="continue-note">puluhan (atau ratusan) foto kita menunggu di halaman berikutnya</p>
+        </div>
+    </div>
+</section>
+
+<footer class="site">dibuat dengan ❤️ — bab 1 dari 3</footer>
+
+<script>
+    /* ---------- ambient stars ---------- */
+    const starsHost = document.getElementById('stars');
+    for (let i = 0; i < 70; i++) {
+        const s = document.createElement('div');
+        s.className = 'star';
+        s.style.left = Math.random() * 100 + 'vw';
+        s.style.top = Math.random() * 100 + 'vh';
+        s.style.animationDelay = (Math.random() * 4) + 's';
+        s.style.animationDuration = (3 + Math.random() * 3) + 's';
+        starsHost.appendChild(s);
+    }
+
+    /* ---------- clicker game ---------- */
+    let clicks = 0;
+    const targetClicks = 50;
+
+    const heartBtn = document.getElementById('heart-btn');
+    const progressBar = document.getElementById('progress-bar');
+    const counterText = document.getElementById('counter');
+    const gameSection = document.getElementById('game-section');
+    const letterSection = document.getElementById('letter-section');
+
+    heartBtn.addEventListener('click', () => {
+        if (clicks < targetClicks) {
+            clicks++;
+            counterText.innerText = `${clicks} / ${targetClicks} KLIK`;
+            progressBar.style.width = (clicks / targetClicks) * 100 + '%';
+
+            heartBtn.style.transform = 'scale(1.25)';
+            setTimeout(() => { heartBtn.style.transform = 'scale(1)'; }, 100);
+
+            if (clicks === targetClicks) {
+                setTimeout(revealLetter, 500);
+            }
+        }
+    });
+
+    function revealLetter() {
+        gameSection.style.display = 'none';
+        letterSection.style.display = 'block';
+        setInterval(createBalloon, 500);
+        letterSection.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function createBalloon() {
+        const balloon = document.createElement('div');
+        balloon.classList.add('balloon');
+        const icons = ['🎈', '❤️', '💖', '🌸'];
+        balloon.innerText = icons[Math.floor(Math.random() * icons.length)];
+        balloon.style.left = Math.random() * 100 + 'vw';
+        balloon.style.animationDuration = (Math.random() * 3 + 4) + 's';
+        document.body.appendChild(balloon);
+        setTimeout(() => balloon.remove(), 7000);
+    }
+</script>
+</body>
+</html>

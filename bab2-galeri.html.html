@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bab 2 · Galeri Kenangan — Spesial Untukmu</title>
+<link rel="stylesheet" href="style.css">
+<style>
+    header.hero {
+        position: relative;
+        z-index: 1;
+        text-align: center;
+        padding: 20px 20px 40px;
+    }
+    header.hero h1 { font-size: clamp(28px, 5vw, 42px); }
+    header.hero p { color: var(--rose); margin-top: 8px; font-size: 15px; }
+
+    /* masonry scrapbook grid */
+    .masonry {
+        position: relative;
+        z-index: 1;
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 0 20px 40px;
+        column-count: 1;
+        column-gap: 18px;
+    }
+    @media (min-width: 560px) { .masonry { column-count: 2; } }
+    @media (min-width: 860px) { .masonry { column-count: 3; } }
+    @media (min-width: 1180px) { .masonry { column-count: 4; } }
+
+    .polaroid {
+        break-inside: avoid;
+        background: var(--panel);
+        border-radius: 10px;
+        padding: 10px 10px 16px;
+        margin-bottom: 18px;
+        box-shadow: var(--shadow);
+        border: 1px solid rgba(216,168,107,0.15);
+        cursor: zoom-in;
+        transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .polaroid:hover { transform: translateY(-4px) rotate(var(--tilt, 0deg)); box-shadow: 0 26px 55px rgba(0,0,0,0.5); }
+    .polaroid img {
+        width: 100%;
+        display: block;
+        border-radius: 6px;
+        background: var(--panel-2);
+        aspect-ratio: 4 / 5;
+        object-fit: cover;
+    }
+    .polaroid figcaption {
+        font-family: 'DM Mono', monospace;
+        font-size: 11px;
+        color: var(--rose);
+        text-align: center;
+        margin-top: 10px;
+        letter-spacing: 0.03em;
+    }
+
+    /* loading placeholder for missing images so the page never looks "broken" while you add files */
+    .polaroid img.missing {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--rose);
+        font-size: 12px;
+        font-family: 'DM Mono', monospace;
+    }
+
+    /* lightbox */
+    #lightbox {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(10, 6, 12, 0.92);
+        z-index: 50;
+        align-items: center;
+        justify-content: center;
+        padding: 30px;
+    }
+    #lightbox.open { display: flex; }
+    #lightbox img {
+        max-width: min(90vw, 900px);
+        max-height: 82vh;
+        border-radius: 10px;
+        box-shadow: 0 30px 70px rgba(0,0,0,0.6);
+    }
+    #lightbox .close-btn {
+        position: absolute;
+        top: 24px;
+        right: 28px;
+        font-size: 30px;
+        background: none;
+        border: none;
+        color: var(--cream);
+        cursor: pointer;
+    }
+    #lightbox .lb-caption {
+        position: absolute;
+        bottom: 28px;
+        left: 0; right: 0;
+        text-align: center;
+        color: var(--rose);
+        font-family: 'DM Mono', monospace;
+        font-size: 12px;
+    }
+    #lightbox .lb-nav {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        background: rgba(255,255,255,0.08);
+        border: none;
+        color: var(--cream);
+        font-size: 22px;
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        cursor: pointer;
+    }
+    #lightbox .lb-prev { left: 18px; }
+    #lightbox .lb-next { right: 18px; }
+
+    .continue-row { text-align: center; padding: 20px 20px 10px; position: relative; z-index: 1; }
+    .count-tag {
+        display: inline-block;
+        font-family: 'DM Mono', monospace;
+        font-size: 12px;
+        color: var(--gold);
+        background: var(--panel);
+        border: 1px solid rgba(216,168,107,0.3);
+        border-radius: 999px;
+        padding: 6px 16px;
+        margin-bottom: 20px;
+    }
+</style>
+</head>
+<body>
+
+<div id="stars"></div>
+
+<nav class="journey-nav" aria-label="Perjalanan kejutan">
+    <a class="node" href="bab1-permainan.html.html"><span class="dot"></span><span class="label">Bab 1</span></a>
+    <span class="thread"></span>
+    <div class="node active"><span class="dot"></span><span class="label">Bab 2</span></div>
+    <span class="thread"></span>
+    <a class="node" href="bab3-bioskop.html.html"><span class="dot"></span><span class="label">Bab 3</span></a>
+</nav>
+
+<header class="hero">
+    <span class="eyebrow">Bab 2 — Kenangan</span>
+    <h1>Galeri Kita 📸</h1>
+    <p>setiap foto punya cerita sendiri, klik untuk lihat lebih besar</p>
+</header>
+
+<div class="continue-row">
+    <span id="count-tag" class="count-tag">memuat foto…</span>
+</div>
+
+<main id="masonry" class="masonry"></main>
+
+<div class="continue-row">
+    <a class="btn" href="bab3-bioskop.html.html">Lanjut ke Bioskop Mini →</a>
+</div>
+
+<footer class="site">dibuat dengan ❤️ — bab 2 dari 3</footer>
+
+<!-- LIGHTBOX -->
+<div id="lightbox">
+    <button class="close-btn" aria-label="Tutup">✕</button>
+    <button class="lb-nav lb-prev" aria-label="Sebelumnya">‹</button>
+    <img id="lightbox-img" src="" alt="">
+    <button class="lb-nav lb-next" aria-label="Selanjutnya">›</button>
+    <div class="lb-caption" id="lightbox-caption"></div>
+</div>
+
+<script>
+    /* =========================================================
+       CARA MENAMBAH FOTO
+       -----------------------------------------------------------
+       1. Simpan semua file foto di folder yang sama dengan file
+          HTML ini (atau di dalam subfolder, misal "foto/foto1.jpg").
+       2. Tambahkan satu baris untuk tiap foto di array PHOTOS di
+          bawah ini. "src" wajib diisi, "caption" boleh dikosongkan.
+       3. Kamu bisa menaruh puluhan bahkan ratusan baris di sini —
+          galeri akan otomatis menyusunnya jadi grid scrapbook.
+       ========================================================= */
+    const PHOTOS = [
+        { src: "foto1.jpg", caption: "Awal kenal" },
+        { src: "foto2.jpg", caption: "Momen lucu" },
+        { src: "foto3.jpg", caption: "Sekarang" },
+        // { src: "foto4.jpg", caption: "Tambahkan foto lain di sini" },
+        // { src: "foto5.jpg", caption: "..." },
+    ];
+
+    /* ---------- ambient stars ---------- */
+    const starsHost = document.getElementById('stars');
+    for (let i = 0; i < 60; i++) {
+        const s = document.createElement('div');
+        s.className = 'star';
+        s.style.left = Math.random() * 100 + 'vw';
+        s.style.top = Math.random() * 100 + 'vh';
+        s.style.animationDelay = (Math.random() * 4) + 's';
+        s.style.animationDuration = (3 + Math.random() * 3) + 's';
+        starsHost.appendChild(s);
+    }
+
+    /* ---------- build the masonry grid ---------- */
+    const masonry = document.getElementById('masonry');
+    const countTag = document.getElementById('count-tag');
+    countTag.textContent = PHOTOS.length + (PHOTOS.length === 1 ? ' foto' : ' foto tersimpan');
+
+    PHOTOS.forEach((photo, index) => {
+        const fig = document.createElement('figure');
+        fig.className = 'polaroid';
+        fig.style.setProperty('--tilt', (Math.random() * 2 - 1).toFixed(2) + 'deg');
+
+        const img = document.createElement('img');
+        img.src = photo.src;
+        img.alt = photo.caption || ('Foto ' + (index + 1));
+        img.loading = 'lazy';
+        img.dataset.index = index;
+        img.onerror = function () {
+            this.classList.add('missing');
+            this.alt = 'foto belum ditemukan: ' + photo.src;
+        };
+        img.addEventListener('click', () => openLightbox(index));
+
+        fig.appendChild(img);
+
+        if (photo.caption) {
+            const cap = document.createElement('figcaption');
+            cap.textContent = photo.caption;
+            fig.appendChild(cap);
+        }
+        masonry.appendChild(fig);
+    });
+
+    /* ---------- lightbox ---------- */
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightbox-img');
+    const lightboxCaption = document.getElementById('lightbox-caption');
+    let current = 0;
+
+    function openLightbox(index) {
+        current = index;
+        renderLightbox();
+        lightbox.classList.add('open');
+    }
+    function renderLightbox() {
+        const photo = PHOTOS[current];
+        lightboxImg.src = photo.src;
+        lightboxCaption.textContent = photo.caption || '';
+    }
+    document.querySelector('.close-btn').addEventListener('click', () => lightbox.classList.remove('open'));
+    document.querySelector('.lb-prev').addEventListener('click', () => {
+        current = (current - 1 + PHOTOS.length) % PHOTOS.length;
+        renderLightbox();
+    });
+    document.querySelector('.lb-next').addEventListener('click', () => {
+        current = (current + 1) % PHOTOS.length;
+        renderLightbox();
+    });
+    lightbox.addEventListener('click', (e) => { if (e.target === lightbox) lightbox.classList.remove('open'); });
+    document.addEventListener('keydown', (e) => {
+        if (!lightbox.classList.contains('open')) return;
+        if (e.key === 'Escape') lightbox.classList.remove('open');
+        if (e.key === 'ArrowLeft') document.querySelector('.lb-prev').click();
+        if (e.key === 'ArrowRight') document.querySelector('.lb-next').click();
+    });
+</script>
+</body>
+</html>
